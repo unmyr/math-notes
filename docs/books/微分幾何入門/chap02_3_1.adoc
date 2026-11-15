@@ -103,7 +103,7 @@ f_{0,\frac{\pi}{2}}(\theta) & \left( 0 \lt \theta \le \frac{3}{4}\pi \right) \\
 ++++
 とする。latexmath:[\rho_2]は latexmath:[1 - \rho_1]で定義する。
 
-解答(自力の解答)::
+解答(補足・検討)::
 +
 次のような latexmath:[C^{\infty}]級関数を考える
 [stem,latexmath]

@@ -112,7 +112,7 @@ latexmath:[\mathbf{r}(u, v)]を点 _P_, latexmath:[\mathbf{r}(u + du, v)]を点 
 
 である。あとは、問題 2.19 で示したとおりである。
 
-==== 問2.20の解答 ※自力の解答
+==== 問2.20の解答 ※補足・検討
 
 latexmath:[\mathbf{r}(u, v)]を点 _P_, latexmath:[\mathbf{r}(u + du, v)]を点 _Q_, latexmath:[\mathbf{r}(u, v + dv)]を点 _R_ とする。
 
