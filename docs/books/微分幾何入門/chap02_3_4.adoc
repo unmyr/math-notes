@@ -34,6 +34,7 @@ include::../../attrs.adoc[]
 * <<chap02_3_4_ex02_18.adoc#,演習問題 2.18>>
 * <<chap02_3_4_ex02_19.adoc#,演習問題 2.19>>
 * <<chap02_3_4_ex02_20.adoc#,演習問題 2.20>>
+* <<chap02_3_4_ex02_21.adoc#,演習問題 2.21>>
 
 === 定義
 
@@ -101,3 +102,22 @@ latexmath:[\mathbf{r}(u, v)], latexmath:[\mathbf{r}(u + du, v)], latexmath:[\mat
 以下を参照
 +
 * <<chap02_3_4_ex02_20.adoc#,演習問題 2.20>>
+
+=== 演習問題2.21 (p80)
+
+アインシュタインの縮約記法を用いた _k_ の和に対する公式:
+
+[#def_2_28]
+[stem,latexmath]
+++++
+\begin{equation}
+\epsilon_{ijk}\epsilon_{lmk} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl} \tag{2.28} \label{def_2_28}
+\end{equation}
+++++
+
+問:: 式 stem:[\eqref{def_2_28}]を証明せよ
+
+解答::
+以下を参照
++
+* <<chap02_3_4_ex02_21.adoc#,演習問題 2.21>>

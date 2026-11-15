@@ -24,6 +24,7 @@ $(DEST_SUBDIR)/chap02_3_3.html \
 $(DEST_SUBDIR)/chap02_3_4_ex02_18.html \
 $(DEST_SUBDIR)/chap02_3_4_ex02_19.html \
 $(DEST_SUBDIR)/chap02_3_4_ex02_20.html \
+$(DEST_SUBDIR)/chap02_3_4_ex02_21.html \
 $(DEST_SUBDIR)/chap02_3_4.html \
 $(DEST_SUBDIR)/chap02_differential_form.html \
 $(DEST_SUBDIR)/index.html

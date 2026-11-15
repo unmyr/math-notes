@@ -1,0 +1,130 @@
+ifndef::leveloffset[]
+:toc: left
+:toclevels: 3
+endif::[]
+
+ifdef::env-github[]
+// GitHub Flavored AsciiDoc (GFA) specific content
+// Alternative to `:icons: font` on GitHub.
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+// End of GFA-specific content
+endif::[]
+ifndef::env-github[]
+// Content for AsciiDoc (not GFA)
+:icons: font
+// End of AsciiDoc-specific content
+endif::[]
+
+ifndef::leveloffset[]
+include::header.adoc[]
+endif::[]
+
+:stem: latexmath
+include::../../attrs.adoc[]
+
+== 演習問題2.21 (p80)
+演習問題の解法の理解を深めるための覚書です。
+
+アインシュタインの縮約記法を用いた _k_ の和に対する公式:
+
+[#def_2_28]
+[stem,latexmath]
+++++
+\begin{equation}
+\epsilon_{ijk}\epsilon_{lmk} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl} \tag{2.28} \label{def_2_28}
+\end{equation}
+++++
+
+問:: 式 stem:[\eqref{def_2_28}]を証明せよ
+
+=== 問2.21の解答 ※テキストの解答
+
+(省略)
+
+=== 問2.21の解答 ※補足・検討
+
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\epsilon_{ijk}\epsilon_{lmk} &=
+\mathrm{sgn}\begin{pmatrix} 1 & 2 & 3 \\  i & j & k \end{pmatrix}
+\mathrm{sgn}\begin{pmatrix} 1 & 2 & 3 \\  l & m & k \end{pmatrix}
+\end{aligned}
+++++
+
+_k_ が恒等置換の場合、 _k_ 以外の組み合わせで符号が決まる
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\epsilon_{ijk}\epsilon_{lmk} &=
+\mathrm{sgn}\begin{pmatrix} 1 & 2 \\  i & j \end{pmatrix}
+\mathrm{sgn}\begin{pmatrix} 1 & 2 \\  l & m \end{pmatrix}
+\end{aligned}
+++++
+
+latexmath:[(i,j) \Leftrightarrow (l,m)]の置換が同じあれば、符号は打ち消し合うのでプラスになる。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\epsilon_{ijk}\epsilon_{lmk} &=
+\delta_{il}\delta_{jm}
+\end{aligned}
+++++
+
+latexmath:[(i,j) \Leftrightarrow (l,m)]の置換が異なる場合、符号は負になる。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\epsilon_{ijk}\epsilon_{lmk} &=
+- \delta_{im}\delta_{jl}
+\end{aligned}
+++++
+
+_k_ が恒等置換の場合、上記の2パターンのいずれかになるから、
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\epsilon_{ijk}\epsilon_{lmk} &= \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}
+\end{aligned}
+++++
+
+_k_ が _i_ の要素と入れ替わる場合を合わせて、有効なすべてのパターンについて調べると次のように、公式が正しいことが示される
+
+[cols="a,a,a,a,a" frame="none" grid="none", options="autowidth"]
+|===
+| _k_ | _i_,_j_,_k_ | _l_,_m_,_k_ | stem:[\epsilon_{ijk}\epsilon_{lmk}] | stem:[\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}]
+
+| 3 | (1,2,_k_) | (1,2,_k_)
+| stem:[\epsilon_{ijk}\epsilon_{lmk} = \epsilon_{ij}\epsilon_{lm} = \epsilon_{12}\epsilon_{12} = 1]
+| stem:[\delta_{11}\delta_{22} - \delta_{12}\delta_{21} = 1]
+
+| 3 | (1,2,_k_) | (2,1,_k_)
+| stem:[\epsilon_{ijk}\epsilon_{lmk} = \epsilon_{ij}\epsilon_{lm} = \epsilon_{12}\epsilon_{21} = -1]
+| stem:[\delta_{21}\delta_{21} - \delta_{11}\delta_{22} = -1]
+
+| 3 | (2,1,_k_) | (1,2,_k_)
+| stem:[\epsilon_{ijk}\epsilon_{lmk} = \epsilon_{ij}\epsilon_{lm} = \epsilon_{21}\epsilon_{12} = -1]
+| stem:[\delta_{12}\delta_{12} - \delta_{22}\delta_{11} = -1]
+
+| 3 | (2,1,_k_) | (2,1,_k_)
+| stem:[\epsilon_{ijk}\epsilon_{lmk} = \epsilon_{ij}\epsilon_{lm} = \epsilon_{21}\epsilon_{21} = 1]
+| stem:[\delta_{22}\delta_{11} - \delta_{21}\delta_{12} = 1]
+
+| 1 | (2,3,_k_) | (2,3,_k_) | stem:[\epsilon_{231}\epsilon_{231}] = 1  | stem:[\delta_{22}\delta_{33} - \delta_{23}\delta_{32} = 1]
+| 1 | (2,3,_k_) | (3,2,_k_) | stem:[\epsilon_{231}\epsilon_{321}] = -1 | stem:[\delta_{23}\delta_{32} - \delta_{22}\delta_{33} = -1]
+| 1 | (3,2,_k_) | (2,3,_k_) | stem:[\epsilon_{321}\epsilon_{231}] = -1 | stem:[\delta_{32}\delta_{23} - \delta_{33}\delta_{22} = -1]
+| 1 | (3,2,_k_) | (3,2,_k_) | stem:[\epsilon_{321}\epsilon_{321}] = 1  | stem:[\delta_{33}\delta_{22} - \delta_{32}\delta_{23} = 1]
+| 2 | (1,3,_k_) | (1,3,_k_) | stem:[\epsilon_{132}\epsilon_{132}] = 1 | stem:[\delta_{11}\delta_{33} - \delta_{13}\delta_{31} = 1]
+| 2 | (1,3,_k_) | (3,1,_k_) | stem:[\epsilon_{132}\epsilon_{312}] = -1  | stem:[\delta_{13}\delta_{31} - \delta_{11}\delta_{33} = -1]
+| 2 | (3,1,_k_) | (1,3,_k_) | stem:[\epsilon_{312}\epsilon_{132}] = -1  | stem:[\delta_{31}\delta_{13} - \delta_{33}\delta_{11} = -1]
+| 2 | (3,1,_k_) | (3,1,_k_) | stem:[\epsilon_{312}\epsilon_{312}] =  1 | stem:[\delta_{33}\delta_{11} - \delta_{31}\delta_{13} = 1]
+|===
