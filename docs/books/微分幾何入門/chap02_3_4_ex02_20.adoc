@@ -1,0 +1,121 @@
+ifndef::leveloffset[]
+:toc: left
+:toclevels: 3
+endif::[]
+
+ifdef::env-github[]
+// GitHub Flavored AsciiDoc (GFA) specific content
+// Alternative to `:icons: font` on GitHub.
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+// End of GFA-specific content
+endif::[]
+ifndef::env-github[]
+// Content for AsciiDoc (not GFA)
+:icons: font
+// End of AsciiDoc-specific content
+endif::[]
+
+ifndef::leveloffset[]
+include::header.adoc[]
+endif::[]
+
+:stem: latexmath
+include::../../attrs.adoc[]
+
+== 演習問題2.20 (p77)
+演習問題の解法の理解を深めるための覚書です。
+
+問::
+latexmath:[\mathbf{r}(u, v)], latexmath:[\mathbf{r}(u + du, v)], latexmath:[\mathbf{r}(u, v + dv)], latexmath:[\mathbf{r}(u + du, v + dv)]の4点が作る平行四辺形について考える。 latexmath:[du], latexmath:[dv]の3次以上の項は無視できるものとする。式<<chap02_3_4.adoc#def_2_23,(*2.23*)>>で定義された面積素が、この平行四辺形の大きさで、接平面に垂直な向きをもつベクトルであることを示せ。
+
+=== 問2.20の解答 ※テキストの解答
+
+latexmath:[\mathbf{r}(u, v)]を点 _P_, latexmath:[\mathbf{r}(u + du, v)]を点 _Q_, latexmath:[\mathbf{r}(u, v + dv)]を点 _R_ とする。
+
+[stem,latexmath]
+++++
+\vec{PQ} = \mathbf{r}(u + du, v) - \mathbf{r}(u, v) = \frac{\partial \mathbf{r}}{\partial u}du + O\left(du^2\right)
+++++
+
+であり、同様に
+
+[stem,latexmath]
+++++
+\vec{PR} = \mathbf{r}(u, v + dv) - \mathbf{r}(u, v) = \frac{\partial \mathbf{r}}{\partial v}dv + O\left(dv^2\right)
+++++
+
+である。あとは、問題 2.19 で示したとおりである。
+
+=== 問2.20の解答 ※補足・検討
+
+latexmath:[\mathbf{r}(u, v)]を点 _P_, latexmath:[\mathbf{r}(u + du, v)]を点 _Q_, latexmath:[\mathbf{r}(u, v + dv)]を点 _R_ とする。
+
+PQ について、多変数におけるテイラー展開を適用すると、次のようになる
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\mathbf{r}(u + du, v) &=
+\mathbf{r}(u, v) + \left(du\frac{\partial}{\partial u} + 0\cdot\frac{\partial}{\partial v} \right)\mathbf{r}(u, v) + \frac{1}{2}\left(du\frac{\partial}{\partial u} + 0\cdot\frac{\partial}{\partial v} \right)^2 \mathbf{r}(u, v) + \cdots \\
+&= \mathbf{r}(u, v) + \frac{\partial \mathbf{r}}{\partial u}(u, v) \, du + \frac{1}{2}\frac{\partial^2 \mathbf{r}}{\partial u^2} (u, v) \, du^2 + \cdots \\
+\end{aligned}
+++++
+
+2次以上の項をstem:[\mathbb{R}^3]上のビックオーのベクトル関数stem:[\mathbf{O}(\cdot)=(O(\cdot),O(\cdot),O(\cdot))]でまとめると、次のようになる。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+&= \mathbf{r}(u, v) + \frac{\partial \mathbf{r}}{\partial u}(u, v) \, du + \mathbf{O}(du^2) \\
+\end{aligned}
+++++
+
+同様にして PR について、多変数におけるテイラー展開を適用すると、次のようになる
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\mathbf{r}(u, v + dv)
+&= \mathbf{r}(u, v) + \left(0 \cdot \frac{\partial}{\partial u} + dv \frac{\partial}{\partial v} \right)\mathbf{r}(u, v) + \frac{1}{2}\left(0\cdot \frac{\partial}{\partial u} + dv \frac{\partial}{\partial v} \right)^2 \mathbf{r}(u, v) + \cdots \\
+&= \mathbf{r}(u, v) + \frac{\partial \mathbf{r}}{\partial v}(u, v) \, dv + \frac{1}{2} \frac{\partial^2 \mathbf{r}}{\partial v^2}(u, v) \, dv^2 + \cdots \\
+&= \mathbf{r}(u, v) + \frac{\partial \mathbf{r}}{\partial v}(u, v) \, dv + \mathbf{O}(dv^2) \\
+\end{aligned}
+++++
+
+面積素 stem:[dS] を求める。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+dS
+&= \vec{PQ} \times \vec{PR} \\
+&= \left(\mathbf{r}(u + du, v) - \mathbf{r}(u, v)\right) \times \left(\mathbf{r}(u, v + dv) - \mathbf{r}(u, v)\right) \\
+&=
+\left(\frac{\partial \mathbf{r}}{\partial u}(u, v) \, du + \mathbf{O}(du^2)\right)
+\times
+\left(\frac{\partial \mathbf{r}}{\partial v}(u, v) \, dv + \mathbf{O}(dv^2)\right) \\
+&=
+\frac{\partial \mathbf{r}}{\partial u}(u, v) \, du \times \frac{\partial \mathbf{r}}{\partial v}(u, v) \, dv
++ \frac{\partial \mathbf{r}}{\partial u}(u, v) \, du \times \mathbf{O}(dv^2)
++ \mathbf{O}(du^2) \times \frac{\partial \mathbf{r}}{\partial v}(u, v) \, dv
++ \mathbf{O}(du^2) \times \mathbf{O}(dv^2) \\
+&=
+\left(\frac{\partial \mathbf{r}}{\partial u}(u, v) \times \frac{\partial \mathbf{r}}{\partial v}(u, v)\right) \, du dv
++ \mathbf{O}(du) \times \mathbf{O}(dv^2)
++ \mathbf{O}(du^2) \times \mathbf{O}(dv)
++ \mathbf{O}(du^2) \times \mathbf{O}(dv^2) \\ 
+\end{aligned}
+++++
+
+ここで stem:[du], stem:[dv]を1次の微小量とみなし、3次以上の項を無視すると、式<<chap02_3_4.adoc#def_2_23,(2.23)>>で定義された面積素となることが示される。
+[stem,latexmath]
+++++
+\begin{aligned}
+dS
+&= \left(\frac{\partial\mathbf{r}}{\partial{u}}\times\frac{\partial\mathbf{r}}{\partial{v}}\right) du dv \\
+\end{aligned}
+++++
