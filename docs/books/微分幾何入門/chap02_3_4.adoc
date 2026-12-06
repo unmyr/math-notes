@@ -121,3 +121,37 @@ latexmath:[\mathbf{r}(u, v)], latexmath:[\mathbf{r}(u + du, v)], latexmath:[\mat
 以下を参照
 +
 * <<chap02_3_4_ex02_21.adoc#,演習問題 2.21>>
+
+=== 演習問題2.22 (p81)
+
+問::
+stem:[\mathbb{R}^3] 内で直交座標を stem:[(x,y,z)] とし、stem:[xy] 平面内の半径 stem:[R] の円盤 stem:[S=\left\{\mathbf{r}(r,\theta)=(r \cos\theta, r \sin\theta, 0) \mid 0 \le r \le R, 0 \le \theta \le 2\pi \right\}] とベクトル場 stem:[\mathbf{B}=(-y, x, z)]を考える
+(1)::: stem:[\nabla \times \mathbf{B}] と stem:[d\mathbf{S}=\displaystyle \frac{\partial\mathbf{r}}{\partial r}\times\frac{\partial\mathbf{r}}{\partial\theta} \, dr d\theta] を求めよ
+(2)::: 面積分 stem:[\displaystyle\int_S\left(\nabla \times \mathbf{B}\right)\cdot d\mathbf{S}] をストークスの定理を用いずに求めよ
+(3)::: stem:[\displaystyle\int_{\partial S}\mathbf{B}\cdot d\mathbf{r}] を線積分のまま実行し、(2)と等しいことを確かめよ
+
+=== 演習問題2.23 (p81)
+
+問::
+stem:[S^2] 上の2-形式の積分を考える。例1.4(1.1.3; p8)の stem:[S^2] の座標近傍 stem:[U_S] と極座標 stem:[(X_S, Y_S)]を用いるが、 stem:[U_N] は北極を含む境界のない円盤で半径を 0 に近づけるものとして考える。つまり、円盤に対して例2.10(2.3.3; p72)で行った方法と同じように、 stem:[U_S] の積分のみで stem:[S^2] 上の積分ができるように取り、1の分割を考えずに積分が実行できるようにする。stem:[\Phi=\log(1+R^2)] を stem:[U_S] 上の(つまり stem:[\phi_S(U_S)=V_S=\mathbb{R}^2] 上の)関数とする。ただし、 stem:[R^2=X_S^2+Y_S^2] としている。このとき、2-形式を stem:[\displaystyle\omega=d\left(\frac{\partial\Phi}{\partial X_S}d Y_S - \frac{\partial\Phi}{\partial Y_S}d X_S\right)] とする。 stem:[\displaystyle\int_{S^2}\omega] を求めよ。また、この積分は stem:[S^2] の何に対応しているか考えよ。
+
+[#def_2_34]
+=== 3. ベクトル場の発散 div の体積積分 ≫ ガウスの発散定理
+
+発散 latexmath:[\nabla \cdot A] に対して、ガウスの発散定理(Gauss' divergence theorem)とは
+
+[stem,latexmath]
+++++
+\begin{equation}
+\int_V \nabla \cdot \mathbf{A} \, dx \, dy \, dz = \int_{\partial V} \mathbf{A} \cdot d\mathbf{S} \tag{2.34} \label{def_2_34}
+\end{equation}
+++++
+
+と表される。
+
+=== 演習問題2.24 (p82)
+
+問::
+<<chap02_3_4.adoc#def_2_34,ガウスの発散定理(2.34)>>を以下の手順で微分形式のストークスの定理を用いて示せ。
+(1)::: stem:[\nabla \cdot A \, dx \wedge dy \wedge dz = d* A] を示せ。ただし、この stem:[*] は、ホッジ作用素で順序に注意しつつ stem:[dx \wedge dy \wedge dz] の残りを対応させるものである。先ほどは、2-形式に対して1-形式を対応させていたが、ここでは逆に、stem:[*dx=dy \wedge dz, *dy=dz \wedge dx, *dz=dx \wedge dy] を対応させる線形作用素とする。
+(2):: 微分形式のストークスの定理を用いて、<<chap02_3_4.adoc#def_2_34,式(2.34)>>を示せ。
