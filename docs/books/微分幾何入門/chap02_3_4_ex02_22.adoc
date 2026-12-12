@@ -1,0 +1,162 @@
+ifndef::leveloffset[]
+:toc: left
+:toclevels: 3
+endif::[]
+
+ifdef::env-github[]
+// GitHub Flavored AsciiDoc (GFA) specific content
+// Alternative to `:icons: font` on GitHub.
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+// End of GFA-specific content
+endif::[]
+ifndef::env-github[]
+// Content for AsciiDoc (not GFA)
+:icons: font
+// End of AsciiDoc-specific content
+endif::[]
+
+ifndef::leveloffset[]
+include::header.adoc[]
+endif::[]
+
+:stem: latexmath
+include::../../attrs.adoc[]
+
+== 演習問題2.22 (p81)
+
+問::
+stem:[\mathbb{R}^3] 内で直交座標を stem:[(x,y,z)] とし、stem:[xy] 平面内の半径 stem:[R] の円盤 stem:[S=\left\{\mathbf{r}(r,\theta)=(r \cos\theta, r \sin\theta, 0) \mid 0 \le r \le R, 0 \le \theta \le 2\pi \right\}] とベクトル場 stem:[\mathbf{B}=(-y, x, z)]を考える
+(1)::: stem:[\nabla \times \mathbf{B}] と stem:[d\mathbf{S}=\displaystyle \frac{\partial\mathbf{r}}{\partial r}\times\frac{\partial\mathbf{r}}{\partial\theta} \, dr d\theta] を求めよ
+(2)::: 面積分 stem:[\displaystyle\int_S\left(\nabla \times \mathbf{B}\right)\cdot d\mathbf{S}] をストークスの定理を用いずに求めよ
+(3)::: stem:[\displaystyle\int_{\partial S}\mathbf{B}\cdot d\mathbf{r}] を線積分のまま実行し、(2)と等しいことを確かめよ
+
+=== 演習問題2.22(1)の解答 ※テキストの解答
+
+(省略)
+
+=== 演習問題2.22(1)の解答 ※補足・検討
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\nabla \times \mathbf{B}
+&= \left(
+    \frac{\partial B_3}{\partial x^2} - \frac{\partial B_2}{\partial x^3},
+    \frac{\partial B_1}{\partial x^3} - \frac{\partial B_3}{\partial x^1},
+    \frac{\partial B_2}{\partial x^1} - \frac{\partial B_1}{\partial x^2}
+\right) \\
+&= (0, 0, 1 + 1) = (0, 0, 2) \\
+\end{aligned}
+++++
+
+[stem,latexmath]
+++++
+\begin{aligned}
+d\mathbf{S}
+&= \frac{\partial\mathbf{r}}{\partial r}\times\frac{\partial\mathbf{r}}{\partial\theta} \, dr d\theta \\
+&=
+\begin{pmatrix}\frac{\partial r_1}{\partial r} \\ \frac{\partial r_2}{\partial r} \\ \frac{\partial r_3}{\partial r} \end{pmatrix}
+\times
+\begin{pmatrix} \frac{\partial r_1}{\partial \theta} \\ \frac{\partial r_2}{\partial \theta} \\ \frac{\partial r_3}{\partial \theta} \end{pmatrix}
+\, dr d\theta \\
+&=
+\begin{pmatrix}
+\frac{\partial r_2}{\partial r}\frac{\partial r_3}{\partial \theta} - \frac{\partial r_3}{\partial r} \frac{\partial r_2}{\partial \theta} \\
+\frac{\partial r_3}{\partial r}\frac{\partial r_1}{\partial \theta} - \frac{\partial r_1}{\partial r} \frac{\partial r_3}{\partial \theta} \\
+\frac{\partial r_1}{\partial r}\frac{\partial r_2}{\partial \theta} - \frac{\partial r_2}{\partial r} \frac{\partial r_1}{\partial \theta}
+ \end{pmatrix}
+\, dr d\theta \\
+&= \left(0, 0, \cos\theta \cdot r \cos\theta - \sin\theta \cdot (-r\sin\theta) \right) \, dr d\theta \\
+&= \left(0, 0, 1 \right) r \, dr d\theta \\
+\end{aligned}
+++++
+
+=== 演習問題2.22(2)の解答 ※テキストの解答
+
+(省略)
+
+=== 演習問題2.22(2)の解答 ※補足・検討
+ストークスの定理を用いずに求める。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\int_S \left(\nabla \times \mathbf{B}\right)\cdot d\mathbf{S}
+&= \int_0^{2\pi} \int_0^R (0, 0, 2) \cdot \left(0, 0, 1 \right) r \, dr d\theta \\
+&= 2 \int_0^{2\pi} \int_0^R  r \, dr d\theta \\
+&= 2 \int_0^{2\pi} d\theta \int_0^R r \, dr \\
+&= 2 \left[\theta\right]_0^{2\pi} \left[\frac{r^2}{2}\right]_0^R \\
+&= 2 \cdot 2\pi \cdot \frac{R^2}{2} \\
+&= 2\pi R^2 \\
+\end{aligned}
+++++
+
+=== 演習問題2.22(3)の解答 ※テキストの解答
+
+境界 stem:[\partial S] 上でstem:[d \mathbf{r}=R(-\sin\theta, \cos\theta, 0) \, d\theta] であり、 stem:[\mathbf{B}=R(-\sin\theta, \cos\theta, 0)] なので、
+
+[stem,latexmath]
+++++
+\int_{\partial S} \mathbf{B} \cdot d\mathbf{r} = R^2 \int_0^{2\pi} d\theta = 2\pi R^2  
+++++
+
+=== 演習問題2.22(3)の解答 ※補足・検討
+
+詳細説明を分かりやすくため、一部記号を区別しやすいように演習問題から変更する。
+
+* stem:[\mathbf{r}(r,\theta)] → stem:[\mathbf{X}(r,\theta)]
+
+半径 stem:[R] の円盤 stem:[S=\left\{\mathbf{X}(r,\theta)=(r \cos\theta, r \sin\theta, 0) \mid 0 \le r \le R, 0 \le \theta \le 2\pi \right\}]上の境界 stem:[\partial S] の点は、stem:[\mathbf{\gamma}(\theta)=(R \cos\theta, R \sin\theta, 0)]であり、ベクトル場は stem:[\mathbf{B}=(-y, x, z) = (-R \sin\theta, R \cos\theta, 0)] として表される。ゆえに、
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\int_{\partial S} \mathbf{B} \cdot d\mathbf{X}
+&= \int_0^{2\pi} \mathbf{B}(\mathbf{\gamma}(\theta)) \cdot \mathbf{\gamma}^{\prime}(\theta) \, d\theta \\
+&= \int_0^{2\pi} (-R \sin\theta, R \cos\theta, 0) \cdot (-R \sin\theta, R \cos\theta, 0) \, d\theta \\
+&= R^2 \int_0^{2\pi} \, d\theta \\
+&=2\pi R^2.
+\end{aligned}
+++++
+
+==== 参考: 境界曲線への制限による stem:[d\mathbf{X}] の表現
+
+以下は、 境界への制限で表す例です。
+stem:[\mathbf{X}]の微分を境界曲線 stem:[\partial S]の制限を行う場合となる。この場合、 以降は 𝜃 だけの微分になりstem:[dr] の項は現れない。
+
+[stem,latexmath]
+++++
+\left. d\mathbf{X}(r,\theta) \right|_{\partial S}
+=  d\bigl(\mathbf X(R,\theta)\bigr)
+= d\mathbf\gamma(\theta)
+= \mathbf{\gamma}'(\theta) \, d\theta
+++++
+
+==== 参考: 偏微分の展開と stem:[dr=0] による境界上の stem:[d\mathbf{X}]
+
+以下は、 stem:[\mathbf{X}] の偏微分を計算した後で、境界上で stem:[r=R] を代入し、境界に沿って stem:[dr=0] とする計算例となります。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\left. d\mathbf{X}(r,\theta) \right|_{\partial S}
+&= 
+\left.
+\left(
+    \frac{\partial\mathbf X}{\partial r}(r,\theta) \, dr
++ \frac{\partial\mathbf X}{\partial\theta}(r,\theta) \, d\theta
+\right)\right|_{\partial S} \\
+&= 
+\left.
+\left(
+    (\cos\theta,\sin\theta,0) \, dr
++  (-r\sin\theta,r\cos\theta,0) \, d\theta
+\right)\right|_{\partial S} \\
+&= (\cos\theta,\sin\theta,0) \, 0 + (-R\sin\theta,R\cos\theta,0) \, d\theta \\
+&= \mathbf{\gamma}'(\theta) \, d\theta \\
+\end{aligned}
+++++

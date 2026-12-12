@@ -35,6 +35,7 @@ include::../../attrs.adoc[]
 * <<chap02_3_4_ex02_19.adoc#,演習問題 2.19>>
 * <<chap02_3_4_ex02_20.adoc#,演習問題 2.20>>
 * <<chap02_3_4_ex02_21.adoc#,演習問題 2.21>>
+* <<chap02_3_4_ex02_22.adoc#,演習問題 2.22>>
 
 === 定義
 
@@ -103,17 +104,38 @@ latexmath:[\mathbf{r}(u, v)], latexmath:[\mathbf{r}(u + du, v)], latexmath:[\mat
 +
 * <<chap02_3_4_ex02_20.adoc#,演習問題 2.20>>
 
-=== 演習問題2.21 (p80)
+=== 2. ベクトル場の回転rotの面積分 (p79)
 
-アインシュタインの縮約記法を用いた _k_ の和に対する公式:
+latexmath:[\mathbb{R}^3] のベクトル場 latexmath:[\mathbf{B}(r)=(B_1(\mathbf{r}), B_2(\mathbf{r}), B_3(\mathbf{r}))]の回転(rotation)、すなわちベクトル場が各点でどれほど渦巻いているかを大きさで、回転軸を向きにしたベクトルを、 latexmath:[\operatorname{rot} \, \mathbf{B}] あるいは latexmath:[\nabla \times \mathbf{B}] と書いて、以下で定義する。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\operatorname{rot} \, \mathbf{B} = 
+\nabla \times \mathbf{B}
+&:= \left(
+    \frac{\partial B_3}{\partial x^2} - \frac{\partial B_2}{\partial x^3},
+    \frac{\partial B_1}{\partial x^3} - \frac{\partial B_3}{\partial x^1},
+    \frac{\partial B_2}{\partial x^1} - \frac{\partial B_1}{\partial x^2}
+\right) \\
+&= \epsilon_{ijk}\frac{\partial B_j}{\partial x^i}\epsilon_{k}
+\end{aligned}
+++++
+
+ただし、 latexmath:[\mathbf{e_1}=(1,0,0)], latexmath:[\mathbf{e_2}=(0,1,0)], latexmath:[\mathbf{e_3}=(0,0,1)] である。
 
 [#def_2_28]
+.アインシュタインの縮約記法を用いた _k_ の和に対する公式
+****
 [stem,latexmath]
 ++++
 \begin{equation}
 \epsilon_{ijk}\epsilon_{lmk} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl} \tag{2.28} \label{def_2_28}
 \end{equation}
 ++++
+****
+
+==== 演習問題2.21 (p80)
 
 問:: 式 stem:[\eqref{def_2_28}]を証明せよ
 
@@ -129,6 +151,11 @@ stem:[\mathbb{R}^3] 内で直交座標を stem:[(x,y,z)] とし、stem:[xy] 平�
 (1)::: stem:[\nabla \times \mathbf{B}] と stem:[d\mathbf{S}=\displaystyle \frac{\partial\mathbf{r}}{\partial r}\times\frac{\partial\mathbf{r}}{\partial\theta} \, dr d\theta] を求めよ
 (2)::: 面積分 stem:[\displaystyle\int_S\left(\nabla \times \mathbf{B}\right)\cdot d\mathbf{S}] をストークスの定理を用いずに求めよ
 (3)::: stem:[\displaystyle\int_{\partial S}\mathbf{B}\cdot d\mathbf{r}] を線積分のまま実行し、(2)と等しいことを確かめよ
+
+解答::
+以下を参照
++
+* <<chap02_3_4_ex02_22.adoc#,演習問題 2.22>>
 
 === 演習問題2.23 (p81)
 

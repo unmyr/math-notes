@@ -1,0 +1,34 @@
+ifndef::leveloffset[]
+:toc: left
+:toclevels: 3
+endif::[]
+
+ifdef::env-github[]
+// GitHub Flavored AsciiDoc (GFA) specific content
+// Alternative to `:icons: font` on GitHub.
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+// End of GFA-specific content
+endif::[]
+ifndef::env-github[]
+// Content for AsciiDoc (not GFA)
+:icons: font
+// End of AsciiDoc-specific content
+endif::[]
+
+ifndef::leveloffset[]
+include::header.adoc[]
+endif::[]
+
+:stem: latexmath
+include::../../attrs.adoc[]
+
+== 演習問題2.24 (p82)
+
+問::
+<<chap02_3_4.adoc#def_2_34,ガウスの発散定理(2.34)>>を以下の手順で微分形式のストークスの定理を用いて示せ。
+(1)::: stem:[\nabla \cdot A \, dx \wedge dy \wedge dz = d* A] を示せ。ただし、この stem:[*] は、ホッジ作用素で順序に注意しつつ stem:[dx \wedge dy \wedge dz] の残りを対応させるものである。先ほどは、2-形式に対して1-形式を対応させていたが、ここでは逆に、stem:[*dx=dy \wedge dz, *dy=dz \wedge dx, *dz=dx \wedge dy] を対応させる線形作用素とする。
+(2):: 微分形式のストークスの定理を用いて、<<chap02_3_4.adoc#def_2_34,式(2.34)>>を示せ。
