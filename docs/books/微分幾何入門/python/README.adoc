@@ -1,0 +1,10 @@
+== 数式の検算用のコード
+
+=== Chapter 2.3.3
+
+レポジトリのルート上に対して Terminal を開いて、次のコマンドを実行します。
+
+[source,powershell]
+----
+.\wslc\Run-PythonWithWslc.ps1 docs\books\微分幾何入門\python\chap_2_3_3.py
+----
