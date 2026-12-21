@@ -25,7 +25,7 @@ $scriptPath = $resolvedScript.ProviderPath
 $scriptDirectory = Split-Path -Parent $scriptPath
 $scriptName = Split-Path -Leaf $scriptPath
 
-wslc run --rm --user 1000:1000 --volume "${scriptDirectory}:/src" python-sympy:3.12 python "/src/$scriptName"
+wslc run --rm --user 1000:1000 --volume "${scriptDirectory}:/app" python-sympy:3.16-rc-trixie python "/app/$scriptName"
 if ($LASTEXITCODE -ne 0) {
     throw "ERROR: wslc run failed with exit code $LASTEXITCODE"
 }
