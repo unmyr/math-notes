@@ -32,3 +32,64 @@ include::../../attrs.adoc[]
 <<chap02_3_4.adoc#def_2_34,ガウスの発散定理(2.34)>>を以下の手順で微分形式のストークスの定理を用いて示せ。
 (1)::: stem:[\nabla \cdot A \, dx \wedge dy \wedge dz = d* A] を示せ。ただし、この stem:[*] は、ホッジ作用素で順序に注意しつつ stem:[dx \wedge dy \wedge dz] の残りを対応させるものである。先ほどは、2-形式に対して1-形式を対応させていたが、ここでは逆に、stem:[*dx=dy \wedge dz, *dy=dz \wedge dx, *dz=dx \wedge dy] を対応させる線形作用素とする。
 (2)::: 微分形式のストークスの定理を用いて、<<chap02_3_4.adoc#def_2_34,式(2.34)>>を示せ。
+
+=== 演習問題2.24(1)の解答 ※テキストの解答
+
+latexmath:[A=a_i \ dx^i = a_1 dx + a_2 dy + a_3 dz] より、2-形式 latexmath:[*A] は
+
+[stem,latexmath]
+++++
+\begin{equation}
+*A = a_i *dx^i = a_i \ dy \wedge dz + a_2 \ dz \wedge dx + a_3 \ dx \wedge dy \tag{1} \label{exercise_2.34_1_1}
+\end{equation}
+++++
+
+である。したがって、
+
+[stem,latexmath]
+++++
+d*A = \left(
+    \frac{\partial a_1}{\partial x}
+ + \frac{\partial a_2}{\partial y}
+ + \frac{\partial a_3}{\partial z}
+\right) \ dx \wedge dy \wedge dz
+= \nabla \cdot A \ dx \wedge dy \wedge dz
+++++
+
+が得られる。
+
+=== 演習問題2.24(1)の解答 ※補足・検討
+
+(なし)
+
+=== 演習問題2.24(2)の解答 ※テキストの解答
+
+(1) で示したこととストークスの定理より、
+
+[stem,latexmath]
+++++
+\begin{equation}
+\int_V \nabla \cdot A \ dx \wedge dy \wedge dz = \nabla \cdot A \ dx \wedge dy \wedge dz \tag{2} \label{exercise_2.34_2_1}
+\end{equation}
+++++
+
+となる。latexmath:[V] の表面 latexmath:[\partial V] を定義する方程式が latexmath:[\mathbf{r}(u, v) = \left(x(u,v), y(u,v), z(u,v)\right) ]とする。以下では latexmath:[\displaystyle \frac{\partial}{\partial u} = \partial_u] , latexmath:[\displaystyle \frac{\partial}{\partial v} = \partial_v] と書くことにする。境界 latexmath:[\partial V] に制限すると latexmath:[dx = \partial_u \, x \ du + \partial_v \, x \ dv] , latexmath:[dy = \partial_u \, y \ du + \partial_v \, y \ dv], latexmath:[dz = \partial_u \, z \ du + \partial_v \, z \ dv] を stem:[\eqref{exercise_2.34_1_1}] に代入して
+
+[stem,latexmath]
+++++
+\begin{aligned}
+*A &= \left(
+    a_1 \det \begin{pmatrix} \partial_u y & \partial_u z \\ \partial_v y & \partial_v z \end{pmatrix}
+ +  a_2 \det \begin{pmatrix} \partial_u z & \partial_u x \\ \partial_v z & \partial_v x \end{pmatrix}
+ +  a_3 \det \begin{pmatrix} \partial_u x & \partial_u y \\ \partial_v x & \partial_v y \end{pmatrix}
+\right) \ du \wedge dv \\
+&= A \cdot \left(\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v} \right) \ du \wedge dv
+\end{aligned}
+++++
+
+が得られる。
+latexmath:[\displaystyle A \cdot \left(\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v} \right) \ du \, dv = \mathbf{A} \cdot d \mathbf{S}] より、 stem:[\eqref{exercise_2.34_2_1}] と合わせて示された。
+
+=== 演習問題2.24(2)の解答 ※補足・検討
+
+(なし)
