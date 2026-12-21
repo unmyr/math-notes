@@ -31,4 +31,4 @@ include::../../attrs.adoc[]
 問::
 <<chap02_3_4.adoc#def_2_34,ガウスの発散定理(2.34)>>を以下の手順で微分形式のストークスの定理を用いて示せ。
 (1)::: stem:[\nabla \cdot A \, dx \wedge dy \wedge dz = d* A] を示せ。ただし、この stem:[*] は、ホッジ作用素で順序に注意しつつ stem:[dx \wedge dy \wedge dz] の残りを対応させるものである。先ほどは、2-形式に対して1-形式を対応させていたが、ここでは逆に、stem:[*dx=dy \wedge dz, *dy=dz \wedge dx, *dz=dx \wedge dy] を対応させる線形作用素とする。
-(2):: 微分形式のストークスの定理を用いて、<<chap02_3_4.adoc#def_2_34,式(2.34)>>を示せ。
+(2)::: 微分形式のストークスの定理を用いて、<<chap02_3_4.adoc#def_2_34,式(2.34)>>を示せ。
