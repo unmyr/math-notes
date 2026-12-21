@@ -8,3 +8,14 @@
 ----
 .\wslc\Run-PythonWithWslc.ps1 docs\books\微分幾何入門\python\chap_2_3_3.py
 ----
+
+=== Chapter 2.3.4
+
+==== 演習問題 2.23
+
+レポジトリのルート上に対して Terminal を開いて、次のコマンドを実行します。
+
+[source,powershell]
+----
+.\wslc\Run-PythonWithWslc.ps1 docs\books\微分幾何入門\python\chap02_3_4_ex02_23.py
+----

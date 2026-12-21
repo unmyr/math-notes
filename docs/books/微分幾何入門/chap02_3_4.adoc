@@ -36,6 +36,7 @@ include::../../attrs.adoc[]
 * <<chap02_3_4_ex02_20.adoc#,演習問題 2.20>>
 * <<chap02_3_4_ex02_21.adoc#,演習問題 2.21>>
 * <<chap02_3_4_ex02_22.adoc#,演習問題 2.22>>
+* <<chap02_3_4_ex02_23.adoc#,演習問題 2.23>>
 
 === 定義
 
@@ -161,6 +162,11 @@ stem:[\mathbb{R}^3] 内で直交座標を stem:[(x,y,z)] とし、stem:[xy] 平�
 
 問::
 stem:[S^2] 上の2-形式の積分を考える。例1.4(1.1.3; p8)の stem:[S^2] の座標近傍 stem:[U_S] と極座標 stem:[(X_S, Y_S)]を用いるが、 stem:[U_N] は北極を含む境界のない円盤で半径を 0 に近づけるものとして考える。つまり、円盤に対して例2.10(2.3.3; p72)で行った方法と同じように、 stem:[U_S] の積分のみで stem:[S^2] 上の積分ができるように取り、1の分割を考えずに積分が実行できるようにする。stem:[\Phi=\log(1+R^2)] を stem:[U_S] 上の(つまり stem:[\phi_S(U_S)=V_S=\mathbb{R}^2] 上の)関数とする。ただし、 stem:[R^2=X_S^2+Y_S^2] としている。このとき、2-形式を stem:[\displaystyle\omega=d\left(\frac{\partial\Phi}{\partial X_S}d Y_S - \frac{\partial\Phi}{\partial Y_S}d X_S\right)] とする。 stem:[\displaystyle\int_{S^2}\omega] を求めよ。また、この積分は stem:[S^2] の何に対応しているか考えよ。
+
+解答::
+以下を参照
++
+* <<chap02_3_4_ex02_23.adoc#,演習問題 2.23>>
 
 [#def_2_34]
 === 3. ベクトル場の発散 div の体積積分 ≫ ガウスの発散定理

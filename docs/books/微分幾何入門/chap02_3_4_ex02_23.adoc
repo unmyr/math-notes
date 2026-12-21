@@ -30,3 +30,223 @@ include::../../attrs.adoc[]
 
 問::
 stem:[S^2] 上の2-形式の積分を考える。例1.4(1.1.3; p8)の stem:[S^2] の座標近傍 stem:[U_S] と極座標 stem:[(X_S, Y_S)]を用いるが、 stem:[U_N] は北極を含む境界のない円盤で半径を 0 に近づけるものとして考える。つまり、円盤に対して例2.10(2.3.3; p72)で行った方法と同じように、 stem:[U_S] の積分のみで stem:[S^2] 上の積分ができるように取り、1の分割を考えずに積分が実行できるようにする。stem:[\Phi=\log(1+R^2)] を stem:[U_S] 上の(つまり stem:[\phi_S(U_S)=V_S=\mathbb{R}^2] 上の)関数とする。ただし、 stem:[R^2=X_S^2+Y_S^2] としている。このとき、2-形式を stem:[\displaystyle\omega=d\left(\frac{\partial\Phi}{\partial X_S}d Y_S - \frac{\partial\Phi}{\partial Y_S}d X_S\right)] とする。 stem:[\displaystyle\int_{S^2}\omega] を求めよ。また、この積分は stem:[S^2] の何に対応しているか考えよ。
+
+=== 演習問題2.23の解答 ※テキストの解答
+
+stem:[\displaystyle \omega=\frac{4}{(1+R^2)^2} \, d X_S \wedge d Y_S]であるから
+
+[stem,latexmath]
+++++
+\int_{S^2} \omega
+= \int_{\mathbb{R}^2} \frac{4}{(1+R^2)^2} \, d X_S \, d Y_S
+++++
+
+である。このまま積分しても良いが、stem:[S^2] の何に対応しているか明らかにするため、stem:[S^2] 上の点の座標 stem:[(x, y, z) = (\cos\phi \sin\theta, \sin\phi\sin\theta, \cos\theta)]との対応を見る。式(1.4)より、 stem:[\displaystyle X_S=\frac{x}{1-z}, Y_S=\frac{y}{1-z}] であったので、 stem:[\theta], stem:[\phi] に変数変換すると
+
+[stem,latexmath]
+++++
+\int_{S^2} \omega
+= \int_{0}^{\pi} \, d\theta \, \sin\theta \int_0^{2\pi}d\phi
+++++
+
+となり、 stem:[\sin\theta \, d\theta \, d\phi] は単位球面の面積素の大きさそのものである。つまり、この積分は単位球面の面積を与え、結果は stem:[4\pi] である。
+
+=== 演習問題2.23の解答 ※補足・検討
+
+2-形式 stem:[\omega] について、stem:[\Phi=\log(1+R^2)]の関数を適用し、式を整理する。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\omega
+&= d\left(\frac{\partial\Phi}{\partial X_S} \, d Y_S - \frac{\partial\Phi}{\partial Y_S} \, d X_S\right) \\
+&=
+\left(\frac{\partial}{\partial X_S}\frac{\partial\Phi}{\partial X_S} \, d X_S
+    + \frac{\partial}{\partial Y_S}\frac{\partial\Phi}{\partial X_S} \, d Y_S
+\right) \wedge d Y_S
+- \left(
+    \frac{\partial}{\partial X_S}\frac{\partial\Phi}{\partial Y_S} \, d X_S
++ \frac{\partial}{\partial Y_S}\frac{\partial\Phi}{\partial Y_S} \, d Y_S
+\right) \wedge \, d X_S \\
+&=
+\frac{\partial}{\partial X_S}\frac{\partial\Phi}{\partial X_S} \, d X_S \wedge d Y_S
+- \frac{\partial}{\partial Y_S}\frac{\partial\Phi}{\partial Y_S} \, d Y_S \wedge \, d X_S \\
+&=
+\frac{\partial}{\partial X_S}\frac{\partial\Phi}{\partial X_S} \, d X_S \wedge d Y_S
++ \frac{\partial}{\partial Y_S}\frac{\partial\Phi}{\partial Y_S} \, d X_S \wedge \, d Y_S \\
+&=
+\frac{\partial}{\partial X_S}\frac{\partial \log\left(1+{R(X_S, Y_S)}^2\right)}{\partial X_S} \, d X_S \wedge d Y_S
++ \frac{\partial}{\partial Y_S}\frac{\partial \log\left(1+{R(X_S, Y_S)}^2\right)}{\partial Y_S} \, d X_S \wedge \, d Y_S \\
+&=
+\frac{\partial}{\partial X_S}\frac{2 X_S}{1 + R(X_S, Y_S)^2} \, d X_S \wedge d Y_S
++ \frac{\partial}{\partial Y_S}\frac{2 Y_S}{1 + R(X_S, Y_S)^2} \, d X_S \wedge \, d Y_S \\
+&=
+\left(
+    \frac{\partial (2 X_S)}{\partial X_S}\frac{1}{1 + R(X_S, Y_S)^2}
++ 2 X_S \frac{\partial}{\partial X_S}\frac{1}{1 + R(X_S, Y_S)^2}
+\right) \, d X_S \wedge d Y_S \\
+& + \left(
+  \frac{\partial (2 Y_S)}{\partial Y_S}\frac{1}{1 + R(X_S, Y_S)^2}
++ 2 Y_S \frac{\partial}{\partial Y_S}\frac{1}{1 + R(X_S, Y_S)^2}
+\right) \, d X_S \wedge \, d Y_S \\
+&=
+\left(
+    \frac{2}{1 + R(X_S, Y_S)^2}
+- 2 X_S \frac{2 X_S}{(1 + R(X_S, Y_S)^2)^2}
+\right) \, d X_S \wedge d Y_S \\
+& + \left(
+  \frac{2}{1 + R(X_S, Y_S)^2}
+- 2 Y_S \frac{2 Y_S}{(1 + R(X_S, Y_S)^2)^2}
+\right) \, d X_S \wedge \, d Y_S \\
+&=
+\left(
+\frac{4}{1 + R(X_S, Y_S)^2} - \frac{4 {X_S}^2 + 4 {Y_S}^2}{(1 + R(X_S, Y_S)^2)^2}
+\right) \, d X_S \wedge d Y_S \\
+&= 4 \frac{1 + R(X_S, Y_S)^2 - {R(X_S, Y_S)}^2}{(1 + R(X_S, Y_S)^2)^2} \, d X_S \wedge d Y_S \\
+&= \frac{4}{(1 + R(X_S, Y_S)^2)^2} \, d X_S \wedge d Y_S \\
+\end{aligned}
+++++
+
+上記の stem:[\omega] を代入すると次のようになる。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\int_{S^2}\omega
+&= \int_{V_S} \, d\left(\frac{\partial\Phi}{\partial X_S} \, d Y_S - \frac{\partial\Phi}{\partial Y_S} \, d X_S\right) \\
+&= \int_{V_S} \frac{4}{(1 + R^2)^2} \, d X_S \, d Y_S \\
+\end{aligned}
+++++
+
+この積分は stem:[S^2] の何に対応しているかを考える。
+座標 stem:[(x, y, z) = (\cos\phi \sin\theta, \sin\phi\sin\theta, \cos\theta)]との対応を見る。
+式(1.4)より、 stem:[\displaystyle X_S=\frac{x}{1-z}, Y_S=\frac{y}{1-z}] であるから、
+
+[stem,latexmath]
+++++
+\begin{cases}
+X_S
+& = \displaystyle \frac{x}{1-z}
+= \cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \\
+Y_S
+&= \displaystyle \frac{y}{1-z}
+= \sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \\
+\end{cases}
+++++
+
+[stem,latexmath]
+++++
+\begin{aligned}
+d X_S
+&= d \left(\frac{x}{1 - z}\right) \\
+&= d \left(\cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right) \\
+&=
+\partial_{\phi} \left(\cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right) \, d \phi 
++ \partial_{\theta} \left(\cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right) \, d \theta \\
+&=
+- \sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d \phi
++ \cos\phi \cdot \left(
+     \frac{\cos\theta}{1 - \cos\theta}
+  + \frac{\sin\theta \cdot (-1) \cdot \sin\theta}{(1 - \cos\theta)^2}
+\right) \, d \theta \\
+&=
+- \sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d \phi
++ \cos\phi \cdot \left(
+     \frac{\cos\theta}{1 - \cos\theta}
+  + \frac{-1 - \cos\theta}{1 - \cos\theta}
+\right) \, d \theta \\
+&=
+- \sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d \phi
+- \cos\phi \cdot \frac{1}{1 - \cos\theta} \, d \theta \\
+\end{aligned}
+++++
+
+latexmath:[dX_S] は、既に求めた latexmath:[dX_S] と同様に計算すると次のようになる。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+d Y_S
+&= d \left(\frac{y}{1 - z}\right) \\
+&= d \left(\sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right) \\
+&=
+  \partial_{\phi} \left(\sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right) \, d\phi
++ \partial_{\theta} \left(\sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right) \, d\theta \\
+&=
+  \cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d\phi
++ \sin\phi \cdot \left(\frac{\cos\theta}{1 - \cos\theta} + \frac{\sin\theta \cdot (-1) \cdot (\sin\theta)}{(1 - \cos\theta)^2}\right) \, d\theta \\
+&=
+  \cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d\phi
++ \sin\phi \cdot \left(\frac{\cos\theta}{1 - \cos\theta} + \frac{-(1 - \cos^2\theta)}{(1 - \cos\theta)^2}\right) \, d\theta \\
+&=
+  \cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d\phi
++ \sin\phi \cdot \left(\frac{\cos\theta -1 - \cos\theta}{1 - \cos\theta}\right) \, d\theta \\
+&=
+  \cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d\phi
+- \sin\phi \cdot \frac{1}{1 - \cos\theta} \, d\theta \\
+\end{aligned}
+++++
+
+
+ウェッジ積を取ると
+
+[stem,latexmath]
+++++
+\begin{aligned}
+dX_S\wedge dY_S
+&=
+\left(
+- \sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d\phi
+- \cos\phi \cdot \frac{1}{1 - \cos\theta} \, d \theta
+\right)
+\wedge
+\left(
+  \cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta} \, d\phi
+- \sin\phi \cdot \frac{1}{1 - \cos\theta} \, d\theta
+\right) \\
+&=
+\left(- \sin\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right)
+\left(- \sin\phi \cdot \frac{1}{1 - \cos\theta}\right) \, d\phi \wedge d\theta \\
+&\quad\quad +
+\left(- \cos\phi \cdot \frac{1}{1 - \cos\theta}\right)
+\left(\cos\phi \cdot \frac{\sin\theta}{1 - \cos\theta}\right) \, d \theta \wedge d\phi \\
+&=
+\sin^2\phi \cdot \frac{\sin\theta}{(1 - \cos\theta)^2} \, d\phi \wedge d\theta
++ \cos^2\phi \cdot \frac{\sin\theta}{(1 - \cos\theta)^2} \, d\phi \wedge d\theta \\
+&= \frac{\sin\theta}{(1 - \cos\theta)^2} \, d\phi \wedge d\theta
+\end{aligned}
+++++
+
+
+後続の計算のために、 stem:[1 + R^2] を stem:[\phi, \theta] の関数として整理する。
+stem:[(x, y, z) = (\cos\phi \sin\theta, \sin\phi\sin\theta, \cos\theta)]より。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+1 + R^2
+&= 1 + X_S^2 + Y_S^2 \\
+&= 1 + \left(\frac{x}{1 - z}\right)^2 + \left(\frac{y}{1 - z}\right)^2 \\
+&= 1 + \frac{x^2 + y^2}{(1 - z)^2} \\
+&= 1 + \frac{(\cos\phi \sin\theta)^2 + (\sin\phi\sin\theta)^2}{(1 - \cos\theta)^2} \\
+&= 1 + \frac{\sin^2\theta}{(1 - \cos\theta)^2} \\
+&= \frac{(1 - \cos\theta)^2 + \sin^2\theta}{(1 - \cos\theta)^2} \\
+&= \frac{1 - 2\cos\theta + \cos^2\theta + 1 - \cos^2\theta}{(1 - \cos\theta)^2} \\
+&= \frac{2 - 2\cos\theta}{(1 - \cos\theta)^2} \\
+&= \frac{2}{1 - \cos\theta} \\
+\end{aligned}
+++++
+
+積分すると次のようになる。
+
+[stem,latexmath]
+++++
+\begin{aligned}
+\int_{V_S} \frac{4}{(1 + R^2)^2} \, d X_S \, d Y_S
+&= \int_{0}^{\pi} \int_{0}^{2\pi} \frac{4(1 - \cos\theta)^2}{2^2} \left|\frac{\sin\theta}{(1 - \cos\theta)^2}\right| \, d\phi \, d\theta \\
+&= \int_{0}^{\pi} \sin\theta \int_{0}^{2\pi} \, d\phi \, d\theta \\
+&= 2\pi \int_{0}^{\pi} \sin\theta d\theta \\
+&= 2\pi \left[-\cos\theta\right]_{0}^{\pi} \\
+&= 2\pi ((-\cos\pi) -(-\cos 0)) = 4\pi \\
+\end{aligned}
+++++
